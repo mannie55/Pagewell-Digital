@@ -1,5 +1,12 @@
-import { Sparkle } from "@phosphor-icons/react/ssr";
+import {
+  ChartBar,
+  CreditCard,
+  Sparkle,
+  SquaresFour,
+  Users,
+} from "@phosphor-icons/react/ssr";
 import Image from "next/image";
+import { cn } from "@/lib/cn";
 import { PlayWhenVisible } from "@/components/ui/play-when-visible";
 import { FlowNode } from "./flow-node";
 import circleCheck from "@/public/icons/services/circle-check.svg";
@@ -72,6 +79,83 @@ export function AiSearchIllustration() {
         <Image src={liveIndicator} alt="" width={7} height={7} />
         <span className="text-small font-semibold whitespace-nowrap text-white">
           Your business, recommended
+        </span>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * A generic product dashboard for the web app card: a sidebar, two stat
+ * tiles, a bar chart and a "payment received" toast. No real product or
+ * numbers on purpose; the case studies carry the real work.
+ */
+const appNav = [
+  { Icon: SquaresFour, label: "Overview" },
+  { Icon: Users, label: "Customers" },
+  { Icon: CreditCard, label: "Payments" },
+  { Icon: ChartBar, label: "Reports" },
+];
+
+export function WebAppIllustration() {
+  const bars = [38, 52, 44, 66, 58, 74, 88];
+  return (
+    <div
+      aria-hidden
+      data-nosnippet
+      className="relative h-60 shrink-0 overflow-hidden pt-2 md:h-[16.5rem] md:px-6"
+    >
+      <div className="bg-neutral-darker grid h-full grid-cols-[2.75rem_minmax(0,1fr)] overflow-hidden rounded-t-sm border border-b-0 border-white/10 md:grid-cols-[8.5rem_minmax(0,1fr)]">
+        <div className="flex flex-col gap-2 border-r border-white/10 p-2.5 md:p-3">
+          {appNav.map(({ Icon, label }, i) => (
+            <span
+              key={label}
+              className={cn(
+                "text-tiny flex items-center gap-2 rounded-sm px-1.5 py-1.5 text-white/70",
+                i === 0 && "bg-tint-strong text-white",
+              )}
+            >
+              <Icon
+                weight="fill"
+                className={cn(
+                  "size-3.5 shrink-0",
+                  i === 0 && "text-flamingo-light",
+                )}
+              />
+              <span className="hidden md:inline">{label}</span>
+            </span>
+          ))}
+        </div>
+        <div className="flex min-w-0 flex-col gap-3 p-3 md:p-4">
+          <div className="grid grid-cols-2 gap-2">
+            {["Active users", "Revenue"].map((label) => (
+              <div
+                key={label}
+                className="flex flex-col gap-2 rounded-sm border border-white/10 bg-white/5 p-2.5"
+              >
+                <span className="text-tiny text-white/60">{label}</span>
+                <span className="block h-2.5 w-3/5 rounded-full bg-white/30" />
+              </div>
+            ))}
+          </div>
+          <div className="flex min-h-0 flex-1 items-end gap-1.5 rounded-sm border border-white/10 bg-white/5 p-2.5 md:gap-2">
+            {bars.map((h, i) => (
+              <span
+                key={i}
+                style={{ height: `${h}%` }}
+                className={cn(
+                  "block flex-1 rounded-t-[3px]",
+                  i === bars.length - 1 ? "bg-flamingo" : "bg-white/20",
+                )}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+      <div className="absolute bottom-6 left-0 flex items-center gap-2.5 rounded-sm border border-white/20 bg-white/10 p-3.5 shadow-md backdrop-blur-md md:p-4">
+        <Image src={liveIndicator} alt="" width={7} height={7} />
+        <span className="text-small font-semibold whitespace-nowrap text-white">
+          Payment received
         </span>
       </div>
     </div>

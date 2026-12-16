@@ -4,6 +4,7 @@ import { HandoffNavProvider } from "@/components/ui/handoff-nav";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { BottomBlur } from "@/components/ui/bottom-blur";
+import { CookieConsent } from "@/components/ui/cookie-consent";
 import { SmoothScroll } from "@/components/ui/smooth-scroll";
 import "lenis/dist/lenis.css";
 import { site } from "@/lib/site";
@@ -68,6 +69,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <SiteFooter />
         </HandoffNavProvider>
         <BottomBlur />
+        <CookieConsent />
       </body>
     </html>
   );

@@ -62,12 +62,14 @@ test.describe("contact form", () => {
     await page.getByRole("button", { name: "What you need" }).click();
     await expect(page.getByRole("option")).toHaveText([
       "a new website",
+      "a web app",
       "SEO",
       "local SEO",
       "AI search",
       "link building",
       "ads",
-      "more enquiries",
+      "AI follow-up",
+      "email marketing",
     ]);
   });
 
@@ -83,7 +85,7 @@ test.describe("contact form", () => {
     await page.getByRole("option", { name: "SEO", exact: true }).click();
     await page.keyboard.press("Escape");
     await form.getByLabel("Your website").fill("example.co.uk");
-    await form.getByLabel("Email").fill("ada@example.com");
+    await form.getByLabel("Email", { exact: true }).fill("ada@example.com");
     await form.getByLabel("WhatsApp number").fill("+44 7700 900123");
     await form.getByRole("button", { name: /send enquiry/i }).click();
 

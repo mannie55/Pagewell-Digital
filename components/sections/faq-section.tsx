@@ -4,8 +4,13 @@ import { RevealHeading } from "@/components/ui/reveal-heading";
 import { faqs } from "@/data/faqs";
 import { contactHref } from "@/lib/site";
 import arrowIcon from "@/public/icons/faq/arrow.svg";
-import plusIcon from "@/public/icons/faq/plus.svg";
 import { Tag } from "@/components/ui/tag";
+import {
+  Accordion,
+  AccordionItem,
+  AccordionPanel,
+  AccordionTrigger,
+} from "@/components/ui/taut/accordion";
 
 // Structured data so search engines and AI answers can read the questions directly.
 const faqJsonLd = {
@@ -19,8 +24,9 @@ const faqJsonLd = {
 };
 
 /**
- * FAQ accordion built on native <details>: no JavaScript, keyboard accessible,
- * answers always in the HTML, and `name` keeps one answer open at a time.
+ * FAQ on the Taut accordion (Base UI): one answer open at a time, keyboard
+ * accessible, and every answer stays in the server HTML (`hidden="until-found"`)
+ * so search engines read it and find-in-page opens it.
  */
 export function FaqSection() {
   return (
@@ -61,31 +67,20 @@ export function FaqSection() {
         </Button>
       </header>
 
-      <div>
+      <Accordion>
         {faqs.map((faq) => (
-          <details
-            key={faq.question}
-            name="faq"
-            className="faq-item group border-border border-b"
-          >
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-6 rounded-sm py-5 focus-visible:outline-2 focus-visible:outline-offset-2 [&::-webkit-details-marker]:hidden">
-              <span className="text-regular md:text-medium">
-                {faq.question}
-              </span>
-              <Image
-                src={plusIcon}
-                alt=""
-                width={22}
-                height={22}
-                className="shrink-0 transition-transform duration-300 group-open:rotate-45 motion-reduce:transition-none"
-              />
-            </summary>
-            <p className="text-small text-muted max-w-2xl pr-10 pb-6">
-              {faq.answer}
-            </p>
-          </details>
+          <AccordionItem key={faq.question} value={faq.question}>
+            <AccordionTrigger className="text-regular md:text-medium">
+              {faq.question}
+            </AccordionTrigger>
+            <AccordionPanel>
+              <p className="text-small text-muted max-w-2xl pr-10">
+                {faq.answer}
+              </p>
+            </AccordionPanel>
+          </AccordionItem>
         ))}
-      </div>
+      </Accordion>
     </section>
   );
 }

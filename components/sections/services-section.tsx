@@ -4,15 +4,19 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { RevealHeading } from "@/components/ui/reveal-heading";
 import { Tag } from "@/components/ui/tag";
-import { getService } from "@/data/services";
+import { ServiceIcon } from "@/components/ui/service-icon";
+import { getService, services } from "@/data/services";
 import { cn } from "@/lib/cn";
 import webDevelopmentBg from "@/public/images/services/web-development-bg.png";
 import {
-  AiSearchIllustration,
   AutomationIllustration,
   SeoIllustration,
+  WebAppIllustration,
   WebDesignIllustration,
 } from "./services-illustrations";
+
+/** Growth services with a card of their own below; the rest are listed as links. */
+const growthCards = ["seo", "conversion"];
 
 /** A service page by slug; a missing one fails the build instead of a 404 link. */
 function service(slug: string) {
@@ -112,13 +116,14 @@ export function ServicesSection() {
         <p className="text-small text-muted max-w-3xl">
           Most websites are finished on launch day and never touched again. We
           build yours for search from the first page, and on a monthly plan we
-          track what it brings in and keep improving it.
+          track what it brings in and keep improving it. When your business
+          needs more than a website, we build the web app too.
         </p>
         <Link
           href="/services"
           className="text-small inline-flex items-center gap-2 font-medium underline underline-offset-4 hover:no-underline"
         >
-          All seven services
+          See all services
           <ArrowRight aria-hidden className="size-4" />
         </Link>
       </header>
@@ -136,24 +141,22 @@ export function ServicesSection() {
             illustration={<WebDesignIllustration />}
           />
           <ServiceCard
-            slug="ai-search"
+            slug="web-app-development"
             tone="dark"
             capabilities={
-              <Capabilities
-                items={["ChatGPT", "Google AI Overviews", "Perplexity"]}
-              />
+              <Capabilities items={["SaaS", "Marketplaces", "Dashboards"]} />
             }
-            className="bg-neutral-darkest lg:h-[38.125rem]"
+            className="bg-ink lg:h-[38.125rem]"
             background={
               <Image
                 src={webDevelopmentBg}
                 alt=""
                 fill
                 sizes="(min-width: 1024px) 45vw, 100vw"
-                className="-z-10 object-cover"
+                className="-z-10 object-cover mix-blend-screen"
               />
             }
-            illustration={<AiSearchIllustration />}
+            illustration={<WebAppIllustration />}
           />
         </div>
 
@@ -162,7 +165,7 @@ export function ServicesSection() {
             slug="conversion"
             capabilities={
               <Capabilities
-                items={["Clear next steps", "Automatic follow-ups"]}
+                items={["AI replies in seconds", "Automatic follow-ups"]}
               />
             }
             className="bg-neutral-lightest pb-6 md:pb-8 lg:min-h-[28.125rem]"
@@ -171,12 +174,60 @@ export function ServicesSection() {
           <ServiceCard
             slug="seo"
             capabilities={
-              <Capabilities items={["Technical SEO", "Search content"]} />
+              <Capabilities items={["Technical SEO", "AI search"]} />
             }
             className="border-border border bg-white pb-6 md:pb-8 lg:min-h-[28.125rem]"
             illustration={<SeoIllustration />}
           />
         </div>
+
+        <nav
+          aria-labelledby="more-growth-heading"
+          className="bg-tint flex flex-col gap-4 rounded-lg p-4 md:flex-row md:items-center md:gap-8 md:px-8 md:py-6"
+        >
+          <h3
+            id="more-growth-heading"
+            className="text-small text-muted shrink-0 font-semibold"
+          >
+            More ways to grow
+          </h3>
+          <ul className="flex flex-wrap gap-2">
+            {services
+              .filter(
+                (s) => s.line === "growth" && !growthCards.includes(s.slug),
+              )
+              // AI search leads the row: it's the question owners ask now.
+              .sort((x, y) =>
+                x.slug === "ai-search" ? -1 : y.slug === "ai-search" ? 1 : 0,
+              )
+              .map((s) => (
+                <li key={s.slug}>
+                  <Link
+                    href={`/services/${s.slug}`}
+                    className={cn(
+                      "tap-target text-small inline-flex items-center gap-2 rounded-sm px-3 py-2 font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2",
+                      s.slug === "ai-search"
+                        ? "bg-neutral-darkest hover:bg-neutral-darker text-white"
+                        : "hover:bg-neutral-lightest bg-white",
+                    )}
+                  >
+                    <ServiceIcon
+                      name={s.icon}
+                      className={cn(
+                        "size-4",
+                        s.slug === "ai-search"
+                          ? "text-flamingo-light"
+                          : "text-flamingo-dark",
+                      )}
+                    />
+                    {s.slug === "ai-search"
+                      ? "Get recommended by ChatGPT"
+                      : s.name}
+                  </Link>
+                </li>
+              ))}
+          </ul>
+        </nav>
       </div>
     </section>
   );

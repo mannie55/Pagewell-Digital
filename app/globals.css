@@ -13,13 +13,13 @@
     var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
 
-  /* Neutrals */
-  --color-neutral-lightest: #f2f2f2;
-  --color-neutral-lighter: #d9d9d9;
-  --color-neutral-light: #b3b3b3;
-  --color-neutral: #808080;
-  --color-neutral-dark: #4d4d4d;
-  --color-neutral-darker: #1b1b1b;
+  /* Neutrals: warm-tinted (hue about 30 degrees, very low chroma) to sit with Flamingo. White stays white; text stays near-black. */
+  --color-neutral-lightest: #f4f2ef;
+  --color-neutral-lighter: #dcd8d3;
+  --color-neutral-light: #b5afa9;
+  --color-neutral: #77706a;
+  --color-neutral-dark: #4d4843;
+  --color-neutral-darker: #1c1917;
   --color-neutral-darkest: #020202;
   --color-white: #ffffff;
 
@@ -28,9 +28,16 @@
   --color-flamingo-lighter: #fde1d4;
   --color-flamingo-light: #f89669;
   --color-flamingo: #f56a2a;
-  --color-flamingo-dark: #c45421;
+  /* Was #c45421 (4.07:1 on flamingo-lightest, AA fail for small text). Now AA on white, flamingo-lightest and as a button fill. */
+  --color-flamingo-dark: #b54a1a;
   --color-flamingo-darker: #622a10;
   --color-flamingo-darkest: #491f0c;
+
+  /* Ink: the one supporting hue, a deep navy that behaves like a neutral.
+     Only for the web-app line (cards, case-study accents). Never a CTA colour. */
+  --color-ink-lightest: #eef0f5;
+  --color-ink-lighter: #d9dde8;
+  --color-ink: #17223b;
 
   /* Semantic, driven by the active color scheme (see .scheme-* below) */
   --color-background: var(--scheme-background);
@@ -66,9 +73,28 @@
   --text-large--line-height: 1.5;
 
   /* Motion */
+  /* Taut UI's spring (taut-ui.com): overshoots ~1.5% and settles. Press and morph transitions. */
+  --ease-spring: linear(
+    0,
+    0.08 6%,
+    0.25 14%,
+    0.55 26%,
+    0.82 40%,
+    0.98 55%,
+    1.015 68%,
+    1.008 80%,
+    1
+  );
   --animate-highlight-progress: highlight-progress 6s linear both;
   /* Blur-in on page load (hero). `backwards` so no filter/transform lingers afterwards. */
   --animate-blur-in: blur-in 1.2s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  /* Hero globe: the land strip slides one tile width per loop, so the globe seems to turn. */
+  --animate-globe-spin: globe-spin 9s linear infinite;
+  @keyframes globe-spin {
+    to {
+      transform: translateX(-24px);
+    }
+  }
   @keyframes blur-in {
     from {
       opacity: 0;
@@ -532,26 +558,6 @@
 @utility render-when-near {
   content-visibility: auto;
   contain-intrinsic-size: auto 80rem;
-}
-
-/* FAQ answers open smoothly where the browser supports it, and instantly elsewhere. */
-.faq-item {
-  interpolate-size: allow-keywords;
-}
-.faq-item::details-content {
-  block-size: 0;
-  overflow: clip;
-  transition:
-    block-size 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    content-visibility 0.35s allow-discrete;
-}
-.faq-item[open]::details-content {
-  block-size: auto;
-}
-@media (prefers-reduced-motion: reduce) {
-  .faq-item::details-content {
-    transition: none;
-  }
 }
 
 /*

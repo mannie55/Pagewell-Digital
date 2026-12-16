@@ -11,7 +11,7 @@ import wordpress from "@/public/logos/tools/wordpress.png";
 // Each label is split over two lines on purpose.
 const stats = [
   { value: 10, suffix: "+", label: ["Years of", "experience"] },
-  { value: 50, suffix: "+", label: ["Websites", "deployed"] },
+  { value: 120, suffix: "+", label: ["Websites", "deployed"] },
   // Verifiable: client sites live in the UK, Nigeria, Canada and the US.
   { value: 4, suffix: "", label: ["Countries", "served"] },
 ];

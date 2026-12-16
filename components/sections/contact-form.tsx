@@ -31,7 +31,7 @@ export function ContactForm({
       submitLabel="Send enquiry"
       errorMessage="Sorry, that didn’t send. Please try again in a moment."
       className="heading-h4 min-h-[30rem] font-sans leading-[1.45] sm:min-h-[24rem]"
-      submitClassName="rounded-sm text-base"
+      submitClassName="rounded-sm text-base ease-spring transition-[background-color,color,box-shadow,scale,border-radius] active:rounded-[4px]"
       success={({ values, edit }) => (
         <p className="text-regular text-muted max-w-md">
           Thanks, {firstName(values.name)}. We’ll reply to{" "}

@@ -7,6 +7,27 @@ import {
 } from "react";
 
 /**
+ * In development, React's server payload can hand a client component its
+ * children as lazy references (e.g. the accent <em>), resolved on one side of
+ * hydration but not the other. Unwrap resolved ones so server and browser
+ * split and label the same tree.
+ */
+function unwrapLazy(node: ReactNode): ReactNode {
+  let n: unknown = node;
+  while (
+    n !== null &&
+    typeof n === "object" &&
+    (n as { $$typeof?: symbol }).$$typeof === Symbol.for("react.lazy")
+  ) {
+    const payload = (n as { _payload?: { status?: string; value?: unknown } })
+      ._payload;
+    if (payload?.status !== "fulfilled") break;
+    n = payload.value;
+  }
+  return n as ReactNode;
+}
+
+/**
  * Walks a heading's children and wraps every word with `wrap`, keeping spaces
  * and inline elements (like the italic accent <em>) exactly where they were.
  * The words stay real text in the HTML, in order, so search engines read the
@@ -18,6 +39,7 @@ export function splitWords(
   wrap: (word: string, index: number) => ReactNode,
   counter = { i: 0 },
 ): ReactNode {
+  node = unwrapLazy(node);
   if (typeof node === "string") {
     return node
       .split(/(\s+)/)
@@ -41,7 +63,8 @@ export function splitWords(
 
 /** The plain text of some JSX, spaces collapsed: what a screen reader should hear. */
 export function textOf(node: ReactNode): string {
-  const walk = (n: ReactNode): string => {
+  const walk = (raw: ReactNode): string => {
+    const n = unwrapLazy(raw);
     if (typeof n === "string" || typeof n === "number") return String(n);
     if (Array.isArray(n)) return n.map(walk).join("");
     if (isValidElement(n))

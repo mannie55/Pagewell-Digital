@@ -4,6 +4,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHeader } from "@/components/layout/page-header";
 import { CtaBand } from "@/components/sections/cta-band";
+import {
+  Accordion,
+  AccordionItem,
+  AccordionPanel,
+  AccordionTrigger,
+} from "@/components/ui/taut/accordion";
 import { RevealOnScroll } from "@/components/ui/reveal-on-scroll";
 import { ServiceIcon } from "@/components/ui/service-icon";
 import { getService, services } from "@/data/services";
@@ -173,25 +179,18 @@ export default async function ServicePage({ params }: Props) {
         <h2 id="faq-heading" className="heading-h4 font-sans">
           Questions
         </h2>
-        <div className="flex flex-col">
+        <Accordion>
           {service.faqs.map((f) => (
-            <details
-              key={f.q}
-              className="group border-border border-b py-5 first:pt-0"
-            >
-              <summary className="text-large flex cursor-pointer list-none items-center justify-between gap-6 font-medium">
+            <AccordionItem key={f.q} value={f.q}>
+              <AccordionTrigger className="text-regular md:text-large font-medium">
                 {f.q}
-                <span
-                  aria-hidden
-                  className="text-flamingo-dark text-2xl leading-none transition-transform group-open:rotate-45"
-                >
-                  +
-                </span>
-              </summary>
-              <p className="text-regular text-soft mt-3 max-w-2xl">{f.a}</p>
-            </details>
+              </AccordionTrigger>
+              <AccordionPanel>
+                <p className="text-regular text-soft max-w-2xl">{f.a}</p>
+              </AccordionPanel>
+            </AccordionItem>
           ))}
-        </div>
+        </Accordion>
       </section>
 
       <nav

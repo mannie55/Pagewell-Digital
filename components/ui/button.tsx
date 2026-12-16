@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
+import { Ripple } from "@/components/ui/taut/ripple";
 import { cn } from "@/lib/cn";
 
 /**
@@ -33,7 +34,17 @@ type ButtonAsLink = BaseProps &
 export type ButtonProps = ButtonAsButton | ButtonAsLink;
 
 const base =
-  "inline-flex shrink-0 items-center justify-center gap-3 rounded-sm font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50";
+  "relative isolate inline-flex shrink-0 cursor-pointer items-center justify-center gap-3 rounded-sm font-medium whitespace-nowrap select-none focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50";
+
+/**
+ * Taut's tactile press (taut-ui.com, MIT): a ripple from the pointer, and the
+ * corners tighten from 8px to 4px while held, springing back on release. The
+ * spring is the Taut `linear()` curve (`ease-spring`, globals.css). Colour
+ * still changes on hover the way it always has; reduced motion keeps the
+ * colour changes and drops the radius spring (the ripple jumps to full size).
+ */
+const press =
+  "transition-[color,background-color,border-radius] duration-250 ease-spring active:rounded-[4px] active:duration-100 motion-reduce:transition-colors";
 
 /** Focus ring contrasts with the section behind the button, not its own text (white text gave a white ring on white). */
 const rings: Record<Tone, string> = {
@@ -85,17 +96,29 @@ export function Button(props: ButtonProps) {
     base,
     rings[tone],
     variants[tone][variant],
+    variant === "link" ? "transition-colors" : press,
     variant === "link" ? "p-0" : iconOnly ? sizes[size].icon : sizes[size].text,
     className,
   );
 
-  const content = (
-    <>
-      {iconLeft}
-      {children}
-      {iconRight}
-    </>
-  );
+  // Text links get no ripple: the press effect is for filled buttons.
+  const content =
+    variant === "link" ? (
+      <>
+        {iconLeft}
+        {children}
+        {iconRight}
+      </>
+    ) : (
+      <>
+        <Ripple hoverOpacity={0} />
+        <span className="relative z-10 inline-flex items-center justify-center [gap:inherit]">
+          {iconLeft}
+          {children}
+          {iconRight}
+        </span>
+      </>
+    );
 
   if (typeof rest.href === "string") {
     const linkProps = rest as Omit<ButtonAsLink, keyof BaseProps>;

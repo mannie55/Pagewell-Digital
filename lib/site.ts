@@ -2,7 +2,7 @@
 export const site = {
   name: "Pagewell Digital",
   description:
-    "Pagewell designs, ranks and improves websites for businesses in the UK and Nigeria, so the right people find you, trust you and get in touch.",
+    "Pagewell designs, ranks and improves websites for businesses in the UK and Nigeria, so the right people find you, trust you and get in touch. We build web apps too.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   locale: "en_US",
 } as const;
@@ -25,8 +25,8 @@ export const footerSections = [
   { label: "Contact", href: contactHref },
 ] as const;
 
-// PLACEHOLDERS: replace the WhatsApp number, add the social URLs and the legal
-// page links before launch.
+// PLACEHOLDERS: replace the WhatsApp number, add the social URLs and the terms
+// page before launch.
 export const contactDetails = {
   email: "hello@pagewell.agency",
   whatsapp: "+00000000",
@@ -43,8 +43,8 @@ export const socialLinks: {
 
 export const legalLinks: { label: string; href?: string }[] = [
   { label: "Terms & Conditions" },
-  { label: "Privacy Policy" },
-  { label: "Cookie Policy" },
+  { label: "Privacy Policy", href: "/privacy" },
+  { label: "Cookie Policy", href: "/privacy#cookies" },
 ];
 
 export const copyrightYear = 2026;

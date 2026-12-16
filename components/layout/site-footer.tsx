@@ -142,22 +142,24 @@ export function SiteFooter() {
             <p>
               © {copyrightYear} {site.name}
             </p>
-            <ul className="flex flex-wrap gap-x-6 gap-y-2">
-              {legalLinks.map((item) => (
-                <li key={item.label}>
-                  {item.href ? (
-                    <Link
-                      href={item.href}
-                      className="tap-target hover:text-neutral-darkest transition-colors"
-                    >
-                      {item.label}
-                    </Link>
-                  ) : (
-                    item.label
-                  )}
-                </li>
-              ))}
-            </ul>
+            <nav aria-label="Legal">
+              <ul className="flex flex-wrap gap-x-6 gap-y-2">
+                {legalLinks.map((item) => (
+                  <li key={item.label}>
+                    {item.href ? (
+                      <Link
+                        href={item.href}
+                        className="tap-target hover:text-neutral-darkest transition-colors"
+                      >
+                        {item.label}
+                      </Link>
+                    ) : (
+                      item.label
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </nav>
           </div>
         </div>
       </div>

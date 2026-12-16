@@ -2,20 +2,18 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { Avatar, AvatarFallback } from "@/components/ui/taut/avatar";
+import brandSymbol from "@/public/brand/pagewell-symbol.svg";
+import { Ripple } from "@/components/ui/taut/ripple";
 import type { Testimonial } from "@/data/testimonials";
 import { cn } from "@/lib/cn";
 import chevron from "@/public/icons/about/chevron.svg";
 import quoteIcon from "@/public/icons/about/quote.svg";
 import star from "@/public/icons/about/star.svg";
 
-function initials(name: string) {
-  return name
-    .split(/\s+/)
-    .map((w) => w[0])
-    .join("")
-    .slice(0, 2)
-    .toUpperCase();
-}
+/** Prev/next: Taut press (ripple, corners tighten while held, spring back). */
+const navButton =
+  "border-border relative flex size-10 cursor-pointer items-center justify-center rounded-sm border transition-[border-radius] duration-250 ease-spring focus-visible:outline-2 active:rounded-[4px] active:duration-100 motion-reduce:transition-none pointer-coarse:size-11";
 
 /**
  * Glass testimonial card with previous/next controls. Every quote is rendered
@@ -74,12 +72,35 @@ export function TestimonialSlider({ items }: { items: Testimonial[] }) {
                 “{t.quote}”
               </blockquote>
               <figcaption className="flex items-center gap-3.5 pr-24">
-                <span
+                <Avatar
                   aria-hidden
-                  className="bg-neutral-lightest border-border text-neutral-dark flex size-12 shrink-0 items-center justify-center rounded-full border font-medium"
+                  size="lg"
+                  className={cn(
+                    "overflow-hidden",
+                    !t.photo && "bg-flamingo-lightest",
+                  )}
                 >
-                  {initials(t.name)}
-                </span>
+                  {t.photo ? (
+                    <Image
+                      src={t.photo}
+                      alt=""
+                      width={48}
+                      height={48}
+                      className="size-full object-cover"
+                    />
+                  ) : (
+                    // No headshot: the Pagewell symbol stands in.
+                    <AvatarFallback className="bg-flamingo-lightest">
+                      <Image
+                        src={brandSymbol}
+                        alt=""
+                        width={22}
+                        height={22}
+                        className="size-[55%]"
+                      />
+                    </AvatarFallback>
+                  )}
+                </Avatar>
                 <span className="flex flex-col">
                   <span className="text-small font-semibold">{t.name}</span>
                   <span className="text-small text-muted">{t.role}</span>
@@ -95,16 +116,18 @@ export function TestimonialSlider({ items }: { items: Testimonial[] }) {
           type="button"
           onClick={() => go(-1)}
           aria-label="Previous testimonial"
-          className="border-border hover:bg-tint flex size-10 items-center justify-center rounded-sm border transition-colors focus-visible:outline-2 pointer-coarse:size-11"
+          className={navButton}
         >
+          <Ripple />
           <Image src={chevron} alt="" width={18} height={18} />
         </button>
         <button
           type="button"
           onClick={() => go(1)}
           aria-label="Next testimonial"
-          className="border-border hover:bg-tint flex size-10 items-center justify-center rounded-sm border transition-colors focus-visible:outline-2 pointer-coarse:size-11"
+          className={navButton}
         >
+          <Ripple />
           <Image
             src={chevron}
             alt=""

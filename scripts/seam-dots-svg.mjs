@@ -1,9 +1,9 @@
-// Static halftone band: white above, #1b1b1b below, a ragged dotted front between.
+// Static halftone band: white above, #1c1917 below, a ragged dotted front between.
 // Tiles seamlessly on x (every wave divides the column count).
 const cell = 10, cols = 60, rows = 16, W = cols * cell, H = rows * cell, edge = 2.5;
 const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 const hash = (r, c) => { const s = Math.sin(r * 127.1 + c * 311.7) * 43758.5453; return s - Math.floor(s); };
-let out = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice"><g fill="#1b1b1b">`;
+let out = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice"><g fill="#1c1917">`;
 for (let r = 0; r < rows; r++) {
   const t = (r + 0.5) / rows;
   const cov = [];

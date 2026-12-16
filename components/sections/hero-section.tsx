@@ -2,12 +2,15 @@ import { Button } from "@/components/ui/button";
 import { HandoffNavCta } from "@/components/ui/handoff-nav";
 import { contactHref } from "@/lib/site";
 import { splitForReveal } from "@/lib/split-words";
+import { HeroTrust } from "./hero-trust";
 import { HeroVideo } from "./hero-video";
 
 /**
  * Full-viewport hero card: centred headline, and the buttons in a notch cut
  * into the bottom-centre of the card. The notch is the page's own white; its
  * fillets curve the card's bottom edge up into it.
+ *
+ * Under the subhead, HeroTrust: Webflow partner badge, rating and reach.
  *
  * Showreel: HeroVideo plays a desktop or mobile cut by screen width. A scrim, darkest behind the headline, keeps the white
  * text readable over the footage's bright highlights.
@@ -58,9 +61,10 @@ export function HeroSection() {
             {headline.words}
           </h1>
           <p className="text-regular md:text-medium text-soft max-w-2xl text-balance">
-            We design, rank and improve websites so the right people find you,
-            trust you and get in touch.
+            We design, build and rank websites and web apps so the right people
+            find you, trust you and get in touch.
           </p>
+          <HeroTrust />
         </div>
 
         {/* The notch: a white tab with rounded top corners at the bottom-centre;

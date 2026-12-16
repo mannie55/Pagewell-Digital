@@ -8,6 +8,7 @@ const routes = [
   "",
   "/about",
   "/contact",
+  "/privacy",
   "/services",
   ...services.map((s) => `/services/${s.slug}`),
   "/work",

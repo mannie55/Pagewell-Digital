@@ -30,18 +30,28 @@ export const faqs: Faq[] = [
       "That is part of the plan. We combine technical SEO, search-led content and AI search optimisation so the right people can find your business in Google and in AI answers. No one can honestly guarantee rankings, but we build the foundations that earn them.",
   },
   {
+    question: "Do you use AI?",
+    answer:
+      "Yes, where it helps you get customers. We optimise your website to be recommended in ChatGPT and Google’s AI answers, and set up AI follow-up that replies to every new enquiry in seconds so none goes cold. People make every design and strategy call, and we don’t sell AI for its own sake.",
+  },
+  {
     question: "Which platform should we choose: Webflow, WordPress or Shopify?",
     answer:
       "It comes down to what the site needs to do. Webflow suits design-led marketing sites, WordPress suits content-heavy sites that rely on plugins, and Shopify suits online stores. We recommend one during strategy, based on your goals and your team.",
   },
   {
+    question: "Do you build web apps as well as websites?",
+    answer:
+      "Yes. Websites are most of our work, and we also build web apps: SaaS products, marketplaces, client portals and dashboards on Next.js, React, TypeScript and Postgres. We’re building Clippifi now, a marketplace where brands pay creators for short-form clips. Web apps are scoped and quoted the same way: in writing, before any work starts.",
+  },
+  {
+    question: "Do you do email marketing?",
+    answer:
+      "Yes, as part of growing your website. We set up sign-up forms, a welcome series and a regular newsletter, and make sure your emails reach the inbox with SPF, DKIM and DMARC. We only email people who asked to hear from you.",
+  },
+  {
     question: "What happens after launch?",
     answer:
       "We test across devices, launch with you and stay available for updates and ongoing support, so the website keeps working for you after it goes live.",
-  },
-  {
-    question: "How do you use AI in your process?",
-    answer:
-      "We use AI to move faster and catch more, while people make every creative and strategic call. You work directly with the team designing and building your project.",
   },
 ];

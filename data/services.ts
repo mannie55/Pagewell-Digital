@@ -1,11 +1,33 @@
 // Service pages. One page per service, each aimed at one search. No prices:
 // every page ends in the free audit. Keep claims to what we control.
+//
+// Websites are the headline, web apps the second service line, and the rest
+// grow a site that already exists. `line` sets that order on /services, the
+// home bento and the footer.
 
 export type ServiceIcon =
-  "browser" | "search" | "map" | "sparkle" | "link" | "megaphone" | "cursor";
+  | "browser"
+  | "app"
+  | "search"
+  | "map"
+  | "sparkle"
+  | "link"
+  | "megaphone"
+  | "cursor"
+  | "envelope";
+
+export type ServiceLine = "websites" | "web-apps" | "growth";
+
+export const serviceLines: { id: ServiceLine; label: string }[] = [
+  { id: "websites", label: "Websites" },
+  { id: "web-apps", label: "Web apps" },
+  { id: "growth", label: "Growth" },
+];
 
 export type Service = {
   slug: string;
+  /** Which service line it belongs to: websites lead, web apps second. */
+  line: ServiceLine;
   name: string;
   icon: ServiceIcon;
   /** One line for cards and the meta description. */
@@ -25,6 +47,7 @@ export type Service = {
 export const services: Service[] = [
   {
     slug: "website-design",
+    line: "websites",
     name: "Website design & development",
     icon: "browser",
     short:
@@ -67,7 +90,52 @@ export const services: Service[] = [
     ],
   },
   {
+    slug: "web-app-development",
+    line: "web-apps",
+    name: "Web app development",
+    icon: "app",
+    short:
+      "Custom web apps, SaaS products, portals and dashboards, from first design to launch.",
+    formLabel: "a web app",
+    title: "Web apps built to launch, not just to demo",
+    intro:
+      "When a website isn’t enough, we design and build the product itself: SaaS platforms, marketplaces, client portals and internal dashboards, on Next.js, React, TypeScript and Postgres.",
+    symptoms: [
+      "We run the business on spreadsheets and email.",
+      "Our idea needs more than a website.",
+      "The last build stalled before launch.",
+    ],
+    whatWeDo: [
+      "Product design first: the users, the flows and what version one must do",
+      "Built on Next.js, React, TypeScript and Postgres",
+      "Sign-in, roles, payments and an admin area your team can run",
+      "Integrations with the tools you already use",
+      "Launch, hosting and monitoring, with code you own",
+    ],
+    steps: [
+      { title: "Scope and plan", time: "Weeks 1–2" },
+      { title: "Design the flows", time: "Weeks 2–4" },
+      { title: "Build in stages", time: "Every two weeks" },
+      { title: "Launch and support", time: "When version one is ready" },
+    ],
+    faqs: [
+      {
+        q: "What kind of web apps do you build?",
+        a: "Products people log into: SaaS tools, marketplaces, booking and membership platforms, client portals and dashboards. We’re building Clippifi now, a marketplace where brands pay creators for short-form clips, and you can read how in our work.",
+      },
+      {
+        q: "Do we own the code?",
+        a: "Yes. The code, the database and the accounts are yours from day one, so you’re never locked in to us.",
+      },
+      {
+        q: "How much does a web app cost?",
+        a: "It depends on what version one has to do. We scope it with you first, then send a fixed written quote for each stage, and nothing starts until you approve it.",
+      },
+    ],
+  },
+  {
     slug: "seo",
+    line: "growth",
     name: "SEO",
     icon: "search",
     short: "Get found on Google by people searching for exactly what you sell.",
@@ -110,6 +178,7 @@ export const services: Service[] = [
   },
   {
     slug: "local-seo",
+    line: "growth",
     name: "Local SEO",
     icon: "map",
     short:
@@ -153,6 +222,7 @@ export const services: Service[] = [
   },
   {
     slug: "ai-search",
+    line: "growth",
     name: "AI search optimisation",
     icon: "sparkle",
     short:
@@ -196,6 +266,7 @@ export const services: Service[] = [
   },
   {
     slug: "link-building",
+    line: "growth",
     name: "Link building & digital PR",
     icon: "link",
     short: "Earn links from trusted websites so Google trusts yours.",
@@ -238,6 +309,7 @@ export const services: Service[] = [
   },
   {
     slug: "paid-ads",
+    line: "growth",
     name: "Google & Meta ads",
     icon: "megaphone",
     short: "Ads that bring enquiries, with every call and form tracked.",
@@ -280,43 +352,89 @@ export const services: Service[] = [
   },
   {
     slug: "conversion",
-    name: "Conversion & automation",
+    line: "growth",
+    name: "AI follow-up & automation",
     icon: "cursor",
-    short: "Turn more visitors into enquiries, and follow up automatically.",
-    formLabel: "more enquiries",
-    title: "Turn more of your visitors into customers",
+    short:
+      "AI replies to every new enquiry in seconds, so no lead goes cold.",
+    formLabel: "AI follow-up",
+    title: "Answer every enquiry in seconds, even at 11pm",
     intro:
-      "We fix what stops visitors getting in touch, then follow up automatically by email and WhatsApp so no enquiry goes cold.",
+      "We fix what stops visitors getting in touch, then set up AI follow-up that replies to every new enquiry in seconds, in your voice, by email or WhatsApp, and hands over to a person as soon as they reply.",
     symptoms: [
-      "People visit but don’t get in touch.",
-      "Enquiries wait days for a reply.",
-      "We lose track of leads.",
+      "Enquiries wait hours or days for a reply.",
+      "Leads come in after hours and go cold.",
+      "We lose track of who we’ve answered.",
     ],
     whatWeDo: [
       "Clear calls to action, faster pages and shorter forms",
-      "One-tap call and WhatsApp buttons on phones",
-      "Automatic email and WhatsApp follow-up",
+      "AI replies to every new enquiry, written in your voice from your services and FAQs",
+      "Hand-over to a person by email or WhatsApp as soon as someone replies",
+      "Automatic sorting so urgent and high-value leads reach you first",
       "A simple CRM so every lead has an owner",
-      "Tests that show which changes work",
     ],
     steps: [
       { title: "Find the leaks", time: "Week 1" },
       { title: "Fix the path", time: "Weeks 2–3" },
-      { title: "Automate follow-up", time: "Week 4" },
-      { title: "Test and improve", time: "Every month" },
+      { title: "Set up AI follow-up", time: "Week 4" },
+      { title: "Review and improve", time: "Every month" },
     ],
     faqs: [
       {
-        q: "What is a conversion rate?",
-        a: "The share of visitors who do what you want: call, book or send a form. Small improvements add up quickly.",
+        q: "Will AI replies feel robotic?",
+        a: "No. Replies are written from your own services, prices and FAQs, in your voice, and a person takes over as soon as the customer replies.",
+      },
+      {
+        q: "Can AI say something wrong to a customer?",
+        a: "It only answers from the information you approve, and anything it isn’t sure about goes to your team instead of a guess. You see every message it sends.",
       },
       {
         q: "Which tools do you use?",
-        a: "Whatever fits your business, from your existing email and WhatsApp to a CRM you can run yourself.",
+        a: "Whatever fits your business, from your existing email and WhatsApp to a CRM you can run yourself. You own the accounts.",
+      },
+    ],
+  },
+  {
+    slug: "email-marketing",
+    line: "growth",
+    name: "Email marketing",
+    icon: "envelope",
+    short:
+      "Welcome emails, newsletters and follow-ups that turn sign-ups into customers.",
+    formLabel: "email marketing",
+    title: "Email that keeps you in front of your customers",
+    intro:
+      "We grow your list from your website, then write and run the emails that bring people back: a welcome series, a regular newsletter and offers that go to the right people.",
+    symptoms: [
+      "We collect emails and never send anything.",
+      "Our emails land in spam.",
+      "We don’t know if our newsletter works.",
+    ],
+    whatWeDo: [
+      "Sign-up forms and offers on your website that grow the list",
+      "A welcome series that introduces you to every new subscriber",
+      "A regular newsletter, written in your voice",
+      "Deliverability set up properly: SPF, DKIM and DMARC",
+      "A monthly report on opens, clicks and the enquiries email brings",
+    ],
+    steps: [
+      { title: "Check your setup", time: "Week 1" },
+      { title: "Fix delivery and sign-ups", time: "Week 2" },
+      { title: "Launch the welcome series", time: "Weeks 3–4" },
+      { title: "Send and report", time: "Every month" },
+    ],
+    faqs: [
+      {
+        q: "How is this different from AI follow-up?",
+        a: "AI follow-up answers each new enquiry until it becomes a customer. Email marketing keeps in touch with everyone on your list, customers included, so they come back and buy again.",
       },
       {
-        q: "Will automation feel robotic?",
-        a: "No. Messages are written in your voice and hand over to a person as soon as someone replies.",
+        q: "Which email platform do you use?",
+        a: "Whichever fits your size and budget, often Mailchimp, Brevo, Klaviyo or Kit. If you already have one with a list on it, we start there.",
+      },
+      {
+        q: "Can you buy us an email list?",
+        a: "No. Bought lists land in spam and usually break UK and Nigerian data protection rules. We grow your list from people who asked to hear from you.",
       },
     ],
   },
