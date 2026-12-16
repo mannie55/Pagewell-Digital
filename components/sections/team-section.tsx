@@ -3,19 +3,20 @@ import { Button } from "@/components/ui/button";
 import { RevealHeading } from "@/components/ui/reveal-heading";
 import { team } from "@/data/team";
 import { contactHref } from "@/lib/site";
+import { Tag } from "@/components/ui/tag";
 
 export function TeamSection() {
   return (
     <section
       id="team"
       aria-labelledby="team-heading"
-      className="container-page flex scroll-mt-24 flex-col gap-11 py-16 md:py-28"
+      className="container-page flex scroll-mt-24 flex-col gap-11 py-14 md:py-28"
     >
       <header className="flex max-w-xl flex-col items-start gap-8">
-        <div className="flex flex-col gap-4">
-          <p className="bg-neutral-darkest/5 text-small text-neutral-darkest/60 w-fit rounded-sm px-2 py-0.5 font-semibold">
+        <div className="section-header">
+          <Tag as="p" muted>
             Team
-          </p>
+          </Tag>
           <RevealHeading
             id="team-heading"
             className="heading-h2 font-sans text-balance"
@@ -23,7 +24,7 @@ export function TeamSection() {
             Senior specialists, working as one{" "}
             <em className="accent-serif">team</em>
           </RevealHeading>
-          <p className="text-small text-neutral-darkest/60">
+          <p className="text-small text-muted">
             You work directly with the people designing, building and automating
             your project, from first call to launch.
           </p>
@@ -51,12 +52,13 @@ export function TeamSection() {
             <div className="bg-neutral-lightest rounded-sm p-3.5">
               <RevealHeading
                 as="h3"
+                effect="none"
                 stagger={0.1}
                 className="heading-h6 font-serif"
               >
                 {member.name}
               </RevealHeading>
-              <p className="text-small text-neutral-darkest/60 mt-1 font-medium">
+              <p className="text-small text-muted mt-1 font-medium">
                 {member.role}
               </p>
             </div>

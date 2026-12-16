@@ -10,6 +10,7 @@ import {
   type MotionValue,
 } from "motion/react";
 
+import { Ripple } from "@/components/ui/taut/ripple";
 import { cn } from "@/lib/utils";
 
 /**
@@ -2051,10 +2052,16 @@ export function SentenceForm({
                   <button
                     ref={submitRef}
                     type="submit"
+                    // Keep focus in the blank until the click lands: blurring it
+                    // first folds its tray, the button jumps up, and the click
+                    // misses (the first click on Send did nothing).
+                    onMouseDown={(event) => {
+                      if (event.button === 0) event.preventDefault();
+                    }}
                     data-ready={ready}
                     aria-disabled={pending || undefined}
                     className={cn(
-                      "group/send inline-flex h-11 cursor-pointer items-center gap-2 rounded-full px-5 font-medium ring-1 ring-current/25 outline-none select-none ring-inset",
+                      "group/send relative inline-flex h-11 cursor-pointer items-center gap-2 rounded-full px-5 font-medium ring-1 ring-current/25 outline-none select-none ring-inset",
                       `transition-[background-color,color,box-shadow,scale] ${TIMING.press} hover:ring-current/50 active:scale-[0.97] motion-reduce:active:scale-100`,
                       "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current",
                       "data-[ready=true]:bg-neutral-darkest data-[ready=true]:text-white data-[ready=true]:ring-transparent",
@@ -2062,6 +2069,7 @@ export function SentenceForm({
                       submitClassName,
                     )}
                   >
+                    <Ripple />
                     {submitLabel}
                     {pending ? (
                       <span

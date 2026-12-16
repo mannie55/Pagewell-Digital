@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { REVEAL, RevealHeading } from "@/components/ui/reveal-heading";
+import { RevealHeading } from "@/components/ui/reveal-heading";
 import { testimonials } from "@/data/testimonials";
 import { cn } from "@/lib/cn";
 import { useNearViewport } from "@/lib/use-near-viewport";
@@ -11,33 +11,42 @@ import rocketIcon from "@/public/icons/about/rocket.svg";
 import teamIcon from "@/public/icons/about/team.svg";
 import globe from "@/public/images/about/globe.png";
 import { TestimonialSlider } from "./testimonial-slider";
+import { Tag } from "@/components/ui/tag";
 
 const principles = [
   {
-    title: "Clarity first",
-    body: "Message, audience and structure are defined before design begins.",
+    title: "Built to be found",
+    body: "Search and AI answers are planned in from the first page, not bolted on after launch.",
     icon: clarityIcon,
     tile: "bg-white",
     card: "",
   },
   {
-    title: "Senior execution",
-    body: "A small, experienced team. The people you speak to are the people who build.",
+    title: "Senior people only",
+    body: "A small, experienced team. The people you speak to are the people who do the work.",
     icon: teamIcon,
     tile: "bg-neutral-darkest",
-    card: "bg-neutral-darkest/5",
+    card: "bg-tint",
   },
   {
-    title: "AI-powered, human-led",
-    body: "We use AI to move faster and catch more, while people make every creative and strategic call.",
+    title: "Nothing hidden",
+    body: "A written scope and fixed quote before we start. On a monthly plan, a plain report of what changed. No jargon.",
     icon: rocketIcon,
     tile: "bg-flamingo-light",
-    card: "bg-neutral-darkest/5",
+    card: "bg-tint",
   },
 ];
 
-/** Seconds: when the first card starts, and the gap between one card and the next. */
-const CARDS = { start: 0.5, gap: 0.75, titleAfter: 0.3 };
+/**
+ * Seconds. The whole intro reads in about two seconds (it took four), so
+ * visitors see all of it before they scroll on: words settle in 0.8s, the
+ * heading's words start 0.06s apart, the paragraph's 0.02s apart.
+ */
+const INTRO = { stagger: 0.06, textStagger: 0.02, textDelay: 0.4, word: 0.8 };
+/** When the first card starts, and the gap between one card and the next. */
+const CARDS = { start: 0.3, gap: 0.35, titleAfter: 0.2 };
+/** Share of the pinned scroll that shows the intro before the testimonial. */
+const INTRO_SHARE = 0.4;
 
 /**
  * About section.
@@ -83,7 +92,7 @@ export function AboutSection() {
       const rect = section.getBoundingClientRect();
       const travel = rect.height - window.innerHeight;
       const progress = travel > 0 ? -rect.top / travel : 0;
-      setPhase(progress > 0.35 ? 1 : 0);
+      setPhase(progress > INTRO_SHARE ? 1 : 0);
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -106,13 +115,14 @@ export function AboutSection() {
       id="about"
       ref={sectionRef}
       aria-labelledby="about-heading"
-      className={cn("relative isolate scroll-mt-24", staged && "h-[200vh]")}
+      // 70vh of pinned scroll (was 100vh): the testimonial arrives sooner.
+      className={cn("relative isolate scroll-mt-24", staged && "h-[170vh]")}
     >
       <div
         ref={stageRef}
         className={cn(
           "relative overflow-hidden",
-          staged ? "sticky top-0 flex h-screen items-center" : "py-16 md:py-28",
+          staged ? "sticky top-0 flex h-screen items-center" : "py-14 md:py-28",
         )}
       >
         <Image
@@ -138,31 +148,38 @@ export function AboutSection() {
               staged && "col-start-1 row-start-1",
             )}
           >
-            <p
+            <Tag
+              as="p"
+              muted
               data-reveal
               data-shown={showIntro ? "" : undefined}
-              className="soft-reveal bg-neutral-darkest/5 text-small text-neutral-darkest/60 w-fit rounded-sm px-2 py-0.5 font-semibold"
+              className="soft-reveal soft-reveal-blur"
             >
               About us
-            </p>
+            </Tag>
             <RevealHeading
               id="about-heading"
+              effect="words"
               show={showIntro}
+              stagger={INTRO.stagger}
+              duration={INTRO.word}
               className="heading-h4 font-sans leading-snug font-medium text-balance"
             >
-              At Pagewell, we build websites that go beyond looking good
+              At Pagewell, we build websites people can actually find
             </RevealHeading>
             <RevealHeading
               as="p"
+              effect="words"
               show={showIntro}
-              stagger={REVEAL.textStagger}
-              delay={0.9}
+              stagger={INTRO.textStagger}
+              delay={INTRO.textDelay}
+              duration={INTRO.word}
               className="heading-h4 font-sans leading-snug font-medium"
             >
-              Every project is built with purpose, designed to engage, and
-              structured to grow with your business. Whether you’re starting
-              fresh or refining a brand, we use AI to move faster while people
-              make every creative call.
+              Most websites look fine and bring in nothing. We plan yours around
+              what your customers search for and make it quick and clear. On a
+              monthly plan, we keep improving it with you and show you exactly
+              what changed.
             </RevealHeading>
           </div>
 
@@ -181,7 +198,7 @@ export function AboutSection() {
                   data-shown={inView ? "" : undefined}
                   style={{ "--delay": `${at}s` } as CSSProperties}
                   className={cn(
-                    "soft-reveal border-border flex flex-col gap-4 rounded-sm border bg-white/40 p-5 backdrop-blur-sm md:p-6",
+                    "soft-reveal soft-reveal-blur border-border flex flex-col gap-4 rounded-sm border bg-white/40 p-4 backdrop-blur-sm md:p-6",
                     p.card,
                   )}
                 >
@@ -196,15 +213,17 @@ export function AboutSection() {
                     </span>
                     <RevealHeading
                       as="h3"
+                      effect="words"
                       show={inView}
-                      stagger={0.1}
+                      stagger={INTRO.stagger}
                       delay={at + CARDS.titleAfter}
+                      duration={INTRO.word}
                       className="text-large"
                     >
                       {p.title}
                     </RevealHeading>
                   </div>
-                  <p className="text-small text-neutral-darkest/60">{p.body}</p>
+                  <p className="text-small text-muted">{p.body}</p>
                 </li>
               );
             })}
@@ -217,12 +236,12 @@ export function AboutSection() {
             inert={staged && phase === 0}
             style={
               {
-                "--delay": staged ? "0.45s" : "0s",
-                "--d": "1s",
+                "--delay": staged ? "0.15s" : "0s",
+                "--d": "0.8s",
               } as CSSProperties
             }
             className={cn(
-              "soft-reveal max-w-3xl",
+              "soft-reveal soft-reveal-blur max-w-3xl",
               staged
                 ? "col-start-1 row-start-1"
                 : "lg:col-start-1 lg:row-start-2",

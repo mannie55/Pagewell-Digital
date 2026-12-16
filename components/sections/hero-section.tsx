@@ -1,79 +1,89 @@
-import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { HandoffNavCta } from "@/components/ui/handoff-nav";
 import { contactHref } from "@/lib/site";
-import { splitWords } from "@/lib/split-words";
-import videoPlaceholder from "@/public/images/hero-video-placeholder.png";
-import { HeroHighlights } from "./hero-highlights";
+import { splitForReveal } from "@/lib/split-words";
+import { HeroTrust } from "./hero-trust";
+import { HeroVideo } from "./hero-video";
 
 /**
- * Full-viewport hero card: background showreel, headline anchored bottom-left,
- * and a row of auto-advancing service highlights along the bottom.
+ * Full-viewport hero card: centred headline, and the buttons in a notch cut
+ * into the bottom-centre of the card. The notch is the page's own white; its
+ * fillets curve the card's bottom edge up into it.
+ *
+ * Under the subhead, HeroTrust: Webflow partner badge, rating and reach.
+ *
+ * Showreel: HeroVideo plays a desktop or mobile cut by screen width. A scrim, darkest behind the headline, keeps the white
+ * text readable over the footage's bright highlights.
  */
+
+// The headline's words blur in one by one; screen readers get it whole.
+const headline = splitForReveal(
+  <>
+    The website <em className="accent-serif">growth</em> your business needs
+  </>,
+  (word, i) => (
+    <span
+      key={i}
+      className="animate-blur-in inline-block"
+      style={{ animationDelay: `${150 + i * 140}ms` }}
+    >
+      {word}
+    </span>
+  ),
+);
+
 export function HeroSection() {
   return (
-    <section aria-labelledby="hero-heading" className="px-3 pt-2 md:px-3.5">
-      <div className="bg-neutral-darkest relative isolate flex h-[calc(100svh-5.5rem)] min-h-[36rem] flex-col justify-end overflow-hidden rounded-lg text-white md:h-[calc(100svh-5.75rem)] md:min-h-[44rem]">
-        {/* Background media — replace with <video autoPlay muted loop playsInline poster=…> when the showreel is ready. */}
-        <Image
-          src={videoPlaceholder}
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="-z-20 object-cover"
-        />
-        {/* Legibility scrim + Flamingo glow rising from the bottom-left corner. */}
+    <section aria-labelledby="hero-heading" className="px-4 pt-2 md:px-3.5">
+      <div className="bg-neutral-darkest on-dark relative isolate flex h-[calc(100svh-5.5rem)] min-h-[36rem] flex-col items-center justify-center overflow-hidden rounded-lg text-white md:h-[calc(100svh-5.75rem)] md:min-h-[44rem]">
+        <HeroVideo />
+        {/* Scrim over the showreel: darkest behind the centred headline. */}
         <div
           aria-hidden
-          className="from-neutral-darkest/90 via-neutral-darkest/50 to-neutral-darkest/25 absolute inset-0 -z-10 bg-linear-to-t"
+          className="absolute inset-0 -z-10 bg-[radial-gradient(65%_60%_at_50%_45%,rgb(2_2_2/0.78),rgb(2_2_2/0.35))]"
+        />
+        {/* Flamingo glow rising behind the notch, with the site's dot texture over it. */}
+        <div
+          aria-hidden
+          className="absolute inset-0 -z-10 bg-[radial-gradient(55%_60%_at_50%_100%,--alpha(var(--color-flamingo)/40%),transparent)]"
         />
         <div
           aria-hidden
-          className="absolute inset-0 -z-10 bg-[radial-gradient(60%_55%_at_0%_100%,--alpha(var(--color-flamingo)/45%),transparent)]"
+          className="absolute inset-0 -z-10 bg-[radial-gradient(rgb(255_255_255/0.16)_1.3px,transparent_1.7px)] [mask-image:radial-gradient(70%_65%_at_50%_100%,black,transparent_75%)] bg-size-[16px_16px]"
         />
 
-        <div className="flex flex-col gap-10 p-5 md:p-10">
-          <div className="flex max-w-3xl flex-col gap-6">
-            <p className="tagline text-flamingo-light">
-              Strategy · Design · Development
-            </p>
-            <h1 id="hero-heading" className="heading-h2 font-sans text-balance">
-              {splitWords(
-                <>
-                  Premium websites built to{" "}
-                  <em className="accent-serif">perform</em>
-                </>,
-                (word, i) => (
-                  <span
-                    key={i}
-                    className="animate-blur-in inline-block"
-                    style={{ animationDelay: `${150 + i * 140}ms` }}
-                  >
-                    {word}
-                  </span>
-                ),
-              )}
-            </h1>
-            <p className="text-regular md:text-medium max-w-2xl text-white/80">
-              AI-augmented strategy, design and development for businesses and{" "}
-              <span className="whitespace-nowrap">e-commerce</span> brands that
-              need a website built to perform and grow
-            </p>
-            <div className="flex flex-wrap gap-4">
-              <HandoffNavCta
-                href={contactHref}
-                className="data-[placement=hero]:h-[3.25rem] data-[placement=hero]:px-6 data-[placement=hero]:text-lg data-[placement=nav]:px-4"
-              >
-                Contact us
-              </HandoffNavCta>
-              <Button href="/#services" variant="secondary" tone="dark">
-                Our services
-              </Button>
-            </div>
-          </div>
+        <div className="flex max-w-4xl flex-col items-center gap-6 px-4 pb-20 text-center md:px-10 md:pb-24">
+          <h1
+            id="hero-heading"
+            aria-label={headline.label}
+            className="heading-h2 font-sans text-balance"
+          >
+            {headline.words}
+          </h1>
+          <p className="text-regular md:text-medium text-soft max-w-2xl text-balance">
+            We design, build and rank websites and web apps so the right people
+            find you, trust you and get in touch.
+          </p>
+          <HeroTrust />
+        </div>
 
-          <HeroHighlights />
+        {/* The notch: a white tab with rounded top corners at the bottom-centre;
+            a fillet on each side curves the card's bottom edge up into it.
+            8px around 44px buttons keeps it 60px deep. */}
+        <div className="absolute inset-x-0 bottom-0 mx-auto flex w-fit gap-2 rounded-t-[1.25rem] bg-white p-2 before:absolute before:right-[calc(100%-1px)] before:bottom-0 before:size-5 before:bg-[radial-gradient(circle_at_0_0,transparent_1.25rem,white_calc(1.25rem+0.5px))] after:absolute after:bottom-0 after:left-[calc(100%-1px)] after:size-5 after:bg-[radial-gradient(circle_at_100%_0,transparent_1.25rem,white_calc(1.25rem+0.5px))] md:gap-3 md:px-2.5">
+          <HandoffNavCta
+            href={contactHref}
+            className="data-[placement=hero]:text-small data-[placement=hero]:h-11 data-[placement=hero]:px-4 data-[placement=nav]:px-4 md:data-[placement=hero]:px-6 md:data-[placement=hero]:text-lg"
+          >
+            Contact us
+          </HandoffNavCta>
+          <Button
+            href="/services"
+            variant="secondary"
+            className="h-11 px-4 py-0 md:px-6"
+          >
+            Our services
+          </Button>
         </div>
       </div>
     </section>

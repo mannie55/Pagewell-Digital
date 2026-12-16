@@ -8,10 +8,12 @@ import shopify from "@/public/logos/tools/shopify.png";
 import webflow from "@/public/logos/tools/webflow.png";
 import wordpress from "@/public/logos/tools/wordpress.png";
 
+// Each label is split over two lines on purpose.
 const stats = [
-  { value: 10, suffix: "+", label: "Years of experience" },
-  { value: 50, suffix: "+", label: "Websites deployed" },
-  { value: 98, suffix: "%", label: "Client satisfaction" },
+  { value: 10, suffix: "+", label: ["Years of", "experience"] },
+  { value: 120, suffix: "+", label: ["Websites", "deployed"] },
+  // Verifiable: client sites live in the UK, Nigeria, Canada and the US.
+  { value: 4, suffix: "", label: ["Countries", "served"] },
 ];
 
 const tools: { name: string; logo: StaticImageData }[] = [
@@ -31,19 +33,27 @@ export function SocialProofSection() {
       aria-labelledby="social-proof-heading"
       className="container-page grid gap-5 py-5 lg:grid-cols-2"
     >
-      <div className="bg-flamingo-darkest flex flex-col justify-between gap-10 rounded-lg px-5 py-6 text-white md:px-8 lg:min-h-[18.375rem]">
+      <div className="bg-flamingo-darkest on-dark flex flex-col justify-between gap-10 rounded-lg px-4 py-6 text-white md:px-8 lg:min-h-[18.375rem]">
         <h2
           id="social-proof-heading"
-          className="heading-h6 font-sans text-white/75"
+          className="heading-h6 text-soft font-sans"
         >
           Experience you can build on.
         </h2>
 
         <dl className="grid grid-cols-3 gap-4 md:gap-6">
           {stats.map((stat) => (
-            <div key={stat.label} className="flex flex-col-reverse gap-1">
-              <dt className="text-small md:text-regular font-medium text-white/75">
-                {stat.label}
+            // justify-end tops the reversed column, so the three numbers line
+            // up even when one label runs longer.
+            <div
+              key={stat.label[0]}
+              className="flex flex-col-reverse justify-end gap-1"
+            >
+              {/* Always two whole-word lines: below 400px three columns are
+                  only ~70-80px wide, so the label steps down to 12px. */}
+              <dt className="text-tiny text-soft min-[400px]:text-small md:text-regular font-medium wrap-normal">
+                {stat.label[0]} <br />
+                {stat.label[1]}
               </dt>
               <dd className="heading-h1 flex items-start font-serif">
                 <StatNumber value={stat.value} />

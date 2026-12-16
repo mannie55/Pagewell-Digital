@@ -7,7 +7,8 @@ import {
   type CSSProperties,
   type ReactNode,
 } from "react";
-import { splitWords } from "@/lib/split-words";
+import { cn } from "@/lib/cn";
+import { splitForReveal } from "@/lib/split-words";
 
 /** Shared timing for the split-text blur reveal, in seconds. */
 export const REVEAL = {
@@ -30,18 +31,28 @@ export const REVEAL = {
  */
 export function RevealHeading({
   as = "h2",
+  effect = "fade",
   stagger = REVEAL.stagger,
   delay = 0,
+  duration,
   show,
   id,
   className,
   children,
 }: {
   as?: "h2" | "h3" | "p";
-  /** Seconds between one word starting and the next. */
+  /**
+   * `words`: the word-by-word blur, kept for a few lines visitors must see
+   * (the bento headline, the contact heading). `fade` (default): the whole
+   * heading fades up once, quietly. `none`: static, for card titles.
+   */
+  effect?: "words" | "fade" | "none";
+  /** Seconds between one word starting and the next (`words` only). */
   stagger?: number;
   /** Seconds to wait before the first word starts. */
   delay?: number;
+  /** Seconds each word takes to settle (`words` only; default 1.2). */
+  duration?: number;
   /** Drive the reveal yourself instead of on scroll into view. */
   show?: boolean;
   id?: string;
@@ -71,29 +82,59 @@ export function RevealHeading({
   // h2, h3 and p take the same props here; treat the tag as one of them for typing.
   const Tag = as as "h2";
 
+  if (effect === "none") {
+    return (
+      <Tag id={id} className={className}>
+        {children}
+      </Tag>
+    );
+  }
+
+  if (effect === "fade") {
+    return (
+      <Tag
+        ref={ref}
+        id={id}
+        data-reveal
+        data-shown={(controlled ? show : seen) ? "" : undefined}
+        className={cn("reveal-fade", className)}
+        style={{ "--reveal-delay": `${delay}s` } as CSSProperties}
+      >
+        {children}
+      </Tag>
+    );
+  }
+
+  // Screen readers get the sentence whole; the word boxes are for the eyes.
+  const { label, words } = splitForReveal(children, (word, i) => (
+    <span
+      key={i}
+      data-reveal
+      className="reveal-word"
+      style={{ "--i": i } as CSSProperties}
+    >
+      {word}
+    </span>
+  ));
+  const isHeading = as !== "p";
+
   return (
     <Tag
       ref={ref}
       id={id}
       className={className}
+      aria-label={isHeading ? label : undefined}
       data-shown={(controlled ? show : seen) ? "" : undefined}
       style={
         {
           "--reveal-stagger": `${stagger}s`,
           "--reveal-delay": `${delay}s`,
+          ...(duration ? { "--reveal-duration": `${duration}s` } : {}),
         } as CSSProperties
       }
     >
-      {splitWords(children, (word, i) => (
-        <span
-          key={i}
-          data-reveal
-          className="reveal-word"
-          style={{ "--i": i } as CSSProperties}
-        >
-          {word}
-        </span>
-      ))}
+      {isHeading ? null : <span className="sr-only">{label}</span>}
+      {words}
     </Tag>
   );
 }

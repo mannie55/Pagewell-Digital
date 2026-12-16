@@ -286,9 +286,9 @@ function CtaButton({
 }) {
   const classes = cn(
     "inline-flex shrink-0 items-center justify-center rounded-sm text-base font-medium whitespace-nowrap",
-    `bg-flamingo text-white transition-[background-color,scale] ${TIMING.press} hover:bg-flamingo-dark active:scale-[0.97]`,
-    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-darkest data-[placement=hero]:focus-visible:outline-white",
-    placement === "hero" ? "h-11 px-5" : "h-8 px-3.5",
+    `bg-neutral-darkest text-white transition-[background-color,scale] ${TIMING.press} hover:bg-neutral-darker active:scale-[0.97]`,
+    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-darkest",
+    placement === "hero" ? "h-11 px-4 md:px-5" : "h-8 px-3.5",
     cta.className,
     className,
   );
@@ -816,7 +816,7 @@ export function HandoffNav({
           containerRef ? "absolute" : "fixed z-50",
         )}
       >
-        <div className="mx-auto w-full max-w-[var(--handoff-nav-width,72rem)] px-3 @xl/handoff-nav:px-6">
+        <div className="mx-auto w-full max-w-[var(--handoff-nav-width,72rem)] px-4 @xl/handoff-nav:px-6">
           <div ref={trackRef} className="w-full">
             <m.div
               ref={pillRef}
@@ -948,7 +948,7 @@ export function HandoffNav({
                       aria-label={mode.open ? "Close menu" : "Open menu"}
                       onClick={() => setOpen(!modeRef.current.open)}
                       className={cn(
-                        "text-neutral-darkest hover:bg-neutral-darkest/5 relative grid h-10 place-items-center rounded-sm transition-[width,background-color] ease-in-out focus-visible:outline-2 focus-visible:outline-current motion-reduce:transition-none",
+                        "text-neutral-darkest hover:bg-tint relative grid h-10 place-items-center rounded-sm transition-[width,background-color] ease-in-out focus-visible:outline-2 focus-visible:outline-current motion-reduce:transition-none",
                         MENU_ICON.shrinkClass,
                         surface ? "w-9" : "w-12",
                       )}

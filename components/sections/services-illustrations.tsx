@@ -1,9 +1,16 @@
+import {
+  ChartBar,
+  CreditCard,
+  Sparkle,
+  SquaresFour,
+  Users,
+} from "@phosphor-icons/react/ssr";
 import Image from "next/image";
+import { cn } from "@/lib/cn";
 import { PlayWhenVisible } from "@/components/ui/play-when-visible";
 import { FlowNode } from "./flow-node";
 import circleCheck from "@/public/icons/services/circle-check.svg";
 import contentIcon from "@/public/icons/services/content.svg";
-import editorControls from "@/public/icons/services/editor-controls.svg";
 import liveIndicator from "@/public/icons/services/live-indicator.svg";
 import rankingsIcon from "@/public/icons/services/rankings.svg";
 import searchIcon from "@/public/icons/services/search.svg";
@@ -37,15 +44,17 @@ export function WebDesignIllustration() {
           <Image src={circleCheck} alt="" width={24} height={24} />
           Made for your brand
         </p>
-        <p className="text-tiny text-neutral-darkest/60">
-          Every breakpoint. Every detail.
-        </p>
+        <p className="text-tiny text-muted">Every breakpoint. Every detail.</p>
       </div>
     </div>
   );
 }
 
-export function WebDevelopmentIllustration() {
+/**
+ * An AI assistant answering a "near me" question and naming the business,
+ * for the AI search card. Generic on purpose, like the bento search results.
+ */
+export function AiSearchIllustration() {
   return (
     <div
       aria-hidden
@@ -53,23 +62,100 @@ export function WebDevelopmentIllustration() {
       className="relative h-60 shrink-0 overflow-hidden px-0 pt-2 md:px-6"
     >
       <div className="bg-neutral-darker flex flex-col gap-4 rounded-sm border border-white/10 p-5">
-        <div className="flex items-center justify-between">
-          <Image src={editorControls} alt="" width={28} height={6} />
-          <span className="text-tiny text-white/60">pagewell / build.tsx</span>
+        <p className="text-small bg-tint self-end rounded-sm px-3 py-2 text-white">
+          Who&rsquo;s the best caterer near me?
+        </p>
+        <div className="flex flex-col gap-2.5">
+          <p className="text-tiny text-muted flex items-center gap-1.5">
+            <Sparkle weight="fill" className="text-flamingo-light size-3.5" />
+            Answer
+          </p>
+          <span className="bg-tint-strong block h-2 w-11/12 rounded-full" />
+          <span className="bg-tint-strong block h-2 w-3/4 rounded-full" />
+          <span className="bg-tint-strong block h-2 w-5/6 rounded-full" />
         </div>
-        <pre className="text-tiny overflow-hidden font-mono leading-[1.85] text-white/60">
-          {`const website = {
-  design: "pixel-perfect",
-  performance: "built-in",
-  cms: "easy to manage",
-  readyToScale: true
-};`}
-        </pre>
       </div>
       <div className="absolute top-[9.25rem] right-4 flex items-center gap-2.5 rounded-sm border border-white/20 bg-white/10 p-4 backdrop-blur-sm md:right-10">
         <Image src={liveIndicator} alt="" width={7} height={7} />
         <span className="text-small font-semibold whitespace-nowrap text-white">
-          Built for a seamless launch
+          Your business, recommended
+        </span>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * A generic product dashboard for the web app card: a sidebar, two stat
+ * tiles, a bar chart and a "payment received" toast. No real product or
+ * numbers on purpose; the case studies carry the real work.
+ */
+const appNav = [
+  { Icon: SquaresFour, label: "Overview" },
+  { Icon: Users, label: "Customers" },
+  { Icon: CreditCard, label: "Payments" },
+  { Icon: ChartBar, label: "Reports" },
+];
+
+export function WebAppIllustration() {
+  const bars = [38, 52, 44, 66, 58, 74, 88];
+  return (
+    <div
+      aria-hidden
+      data-nosnippet
+      className="relative h-60 shrink-0 overflow-hidden pt-2 md:h-[16.5rem] md:px-6"
+    >
+      <div className="bg-neutral-darker grid h-full grid-cols-[2.75rem_minmax(0,1fr)] overflow-hidden rounded-t-sm border border-b-0 border-white/10 md:grid-cols-[8.5rem_minmax(0,1fr)]">
+        <div className="flex flex-col gap-2 border-r border-white/10 p-2.5 md:p-3">
+          {appNav.map(({ Icon, label }, i) => (
+            <span
+              key={label}
+              className={cn(
+                "text-tiny flex items-center gap-2 rounded-sm px-1.5 py-1.5 text-white/70",
+                i === 0 && "bg-tint-strong text-white",
+              )}
+            >
+              <Icon
+                weight="fill"
+                className={cn(
+                  "size-3.5 shrink-0",
+                  i === 0 && "text-flamingo-light",
+                )}
+              />
+              <span className="hidden md:inline">{label}</span>
+            </span>
+          ))}
+        </div>
+        <div className="flex min-w-0 flex-col gap-3 p-3 md:p-4">
+          <div className="grid grid-cols-2 gap-2">
+            {["Active users", "Revenue"].map((label) => (
+              <div
+                key={label}
+                className="flex flex-col gap-2 rounded-sm border border-white/10 bg-white/5 p-2.5"
+              >
+                <span className="text-tiny text-white/60">{label}</span>
+                <span className="block h-2.5 w-3/5 rounded-full bg-white/30" />
+              </div>
+            ))}
+          </div>
+          <div className="flex min-h-0 flex-1 items-end gap-1.5 rounded-sm border border-white/10 bg-white/5 p-2.5 md:gap-2">
+            {bars.map((h, i) => (
+              <span
+                key={i}
+                style={{ height: `${h}%` }}
+                className={cn(
+                  "block flex-1 rounded-t-[3px]",
+                  i === bars.length - 1 ? "bg-flamingo" : "bg-white/20",
+                )}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+      <div className="absolute bottom-6 left-0 flex items-center gap-2.5 rounded-sm border border-white/20 bg-white/10 p-3.5 shadow-md backdrop-blur-md md:p-4">
+        <Image src={liveIndicator} alt="" width={7} height={7} />
+        <span className="text-small font-semibold whitespace-nowrap text-white">
+          Payment received
         </span>
       </div>
     </div>
@@ -101,7 +187,7 @@ export function SeoIllustration() {
       <div
         aria-hidden
         data-nosnippet
-        className="border-border grid shrink-0 grid-cols-[minmax(0,1fr)_1rem_minmax(0,1.25fr)_1rem_minmax(0,1fr)] items-center gap-y-4 rounded-md border p-3 md:grid-cols-[minmax(0,1fr)_3rem_minmax(0,1.25fr)_3rem_minmax(0,1fr)] md:p-6"
+        className="border-border grid shrink-0 grid-cols-[minmax(0,1fr)_0.5rem_minmax(0,1.25fr)_0.5rem_minmax(0,1fr)] items-center gap-y-4 rounded-md border p-3 sm:grid-cols-[minmax(0,1fr)_1rem_minmax(0,1.25fr)_1rem_minmax(0,1fr)] md:grid-cols-[minmax(0,1fr)_3rem_minmax(0,1.25fr)_3rem_minmax(0,1fr)] md:p-6"
       >
         <div className={lit}>
           <FlowNode icon={searchIcon} label="Search" />
@@ -127,7 +213,7 @@ export function SeoIllustration() {
           className={`${lit} border-border col-span-3 flex h-[5.25rem] min-w-0 flex-col justify-between border bg-white px-2 py-2 motion-safe:animate-[seo-lit-4_8s_ease-out_infinite] md:px-3.5`}
         >
           <span className="flex items-baseline justify-between gap-2">
-            <span className="text-tiny text-neutral-darkest/60 font-semibold">
+            <span className="text-tiny text-muted font-semibold">
               Organic growth
             </span>
             {/* Illustrative figure: counts up in step with the curve (CSS counter). */}

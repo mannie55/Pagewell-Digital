@@ -11,12 +11,11 @@ export type TeamMember = {
   framing: string;
 };
 
-// PLACEHOLDER: Figma repeats one name and role on all three cards. Replace each
-// with the real name and role of the person in the photo before launch.
+// Names and roles from the founder (2026-12-16).
 export const team: TeamMember[] = [
   {
-    name: "Ifeanyi Chidoka",
-    role: "Snr. Software Engr.",
+    name: "Nnamdi Christopher Ogbonna",
+    role: "Founder & Product Engineer",
     photo: member3,
     // This file is stored stretched tall; filling the near-square frame restores
     // the true proportions, exactly as the Figma card does.
@@ -24,13 +23,13 @@ export const team: TeamMember[] = [
   },
   {
     name: "Ifeanyi Chidoka",
-    role: "Snr. Software Engr.",
+    role: "Co-founder · Full-stack developer",
     photo: member1,
     framing: "object-cover object-[50%_37%]",
   },
   {
-    name: "Ifeanyi Chidoka",
-    role: "Snr. Software Engr.",
+    name: "Paul",
+    role: "Email marketer",
     photo: member2,
     framing: "object-cover object-top",
   },

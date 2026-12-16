@@ -1,13 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { services } from "@/data/services";
 import { RevealHeading } from "@/components/ui/reveal-heading";
 import {
   contactDetails,
   contactHref,
   copyrightYear,
   footerSections,
-  footerServices,
   legalLinks,
   site,
   socialLinks,
@@ -19,9 +19,9 @@ import teamHuddle from "@/public/images/footer/team-huddle.png";
 const socialIcons = { linkedin: linkedinIcon, clutch: clutchIcon };
 
 const linkClass =
-  "text-regular md:text-medium hover:text-flamingo-dark rounded-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2";
-const groupLabel = "text-tiny text-neutral-darkest/60 font-semibold";
-const detailLabel = "text-small text-neutral-darkest/60";
+  "tap-target text-regular md:text-medium hover:text-flamingo-dark rounded-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2";
+const groupLabel = "text-tiny text-muted font-semibold";
+const detailLabel = "text-small text-muted";
 
 export function SiteFooter() {
   return (
@@ -32,7 +32,7 @@ export function SiteFooter() {
       </RevealHeading>
 
       <div className="grid gap-12 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-12 xl:grid-cols-[minmax(0,30rem)_minmax(0,1fr)] xl:gap-24">
-        <div className="bg-neutral-darker flex flex-col items-start gap-8 rounded-lg p-6 pb-12 text-white">
+        <div className="bg-neutral-darker flex flex-col items-start gap-8 rounded-lg p-4 pb-12 text-white md:p-6 md:pb-12">
           <div className="relative aspect-[433/290] w-full overflow-hidden rounded-sm">
             <Image
               src={teamHuddle}
@@ -69,10 +69,13 @@ export function SiteFooter() {
             <nav aria-label="Services" className="flex flex-col gap-5">
               <p className={groupLabel}>Services</p>
               <ul className="flex flex-col gap-0.5">
-                {footerServices.map((service) => (
-                  <li key={service}>
-                    <Link href="/#services" className={linkClass}>
-                      {service}
+                {services.map((service) => (
+                  <li key={service.slug}>
+                    <Link
+                      href={`/services/${service.slug}`}
+                      className={linkClass}
+                    >
+                      {service.name}
                     </Link>
                   </li>
                 ))}
@@ -87,7 +90,7 @@ export function SiteFooter() {
                   <dd className="text-small">
                     <a
                       href={`mailto:${contactDetails.email}`}
-                      className="hover:text-flamingo-dark rounded-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+                      className="tap-target hover:text-flamingo-dark rounded-sm wrap-anywhere transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
                     >
                       {contactDetails.email}
                     </a>
@@ -111,7 +114,7 @@ export function SiteFooter() {
                         />
                       );
                       const tile =
-                        "bg-neutral-darkest/5 flex size-11 items-center justify-center rounded-sm";
+                        "bg-tint flex size-11 items-center justify-center rounded-sm";
                       return social.href ? (
                         <a
                           key={social.label}
@@ -119,7 +122,7 @@ export function SiteFooter() {
                           aria-label={`${site.name} on ${social.label}`}
                           rel="noopener noreferrer"
                           target="_blank"
-                          className={`${tile} hover:bg-neutral-darkest/10 transition-colors`}
+                          className={`${tile} hover:bg-tint-strong transition-colors`}
                         >
                           {icon}
                         </a>
@@ -135,26 +138,28 @@ export function SiteFooter() {
             </div>
           </div>
 
-          <div className="text-tiny text-neutral-darkest/60 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 font-medium">
+          <div className="text-tiny text-muted flex flex-wrap items-center justify-between gap-x-6 gap-y-3 font-medium">
             <p>
               © {copyrightYear} {site.name}
             </p>
-            <ul className="flex flex-wrap gap-x-6 gap-y-2">
-              {legalLinks.map((item) => (
-                <li key={item.label}>
-                  {item.href ? (
-                    <Link
-                      href={item.href}
-                      className="hover:text-neutral-darkest transition-colors"
-                    >
-                      {item.label}
-                    </Link>
-                  ) : (
-                    item.label
-                  )}
-                </li>
-              ))}
-            </ul>
+            <nav aria-label="Legal">
+              <ul className="flex flex-wrap gap-x-6 gap-y-2">
+                {legalLinks.map((item) => (
+                  <li key={item.label}>
+                    {item.href ? (
+                      <Link
+                        href={item.href}
+                        className="tap-target hover:text-neutral-darkest transition-colors"
+                      >
+                        {item.label}
+                      </Link>
+                    ) : (
+                      item.label
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </nav>
           </div>
         </div>
       </div>

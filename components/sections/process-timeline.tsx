@@ -12,27 +12,27 @@ import { RevealHeading } from "@/components/ui/reveal-heading";
 
 const steps = [
   {
-    title: "Discovery",
-    body: "We learn your business, audience and goals, then agree on what success looks like.",
-    outputs: ["Goals", "Audience", "Success measures"],
+    title: "Audit",
+    body: "We look at your website, your search results and your competitors, and show you what’s holding the site back.",
+    outputs: ["Three findings", "Search check", "Competitors"],
     icon: compassIcon,
   },
   {
-    title: "Strategy",
-    body: "We define scope, timeline and budget in writing, then plan the sitemap and design direction.",
-    outputs: ["Written scope", "Timeline and budget", "Sitemap"],
+    title: "Plan",
+    body: "We agree what success looks like, then put the scope, timeline and a fixed price in writing.",
+    outputs: ["Written scope", "Fixed quote", "Timeline"],
     icon: strategyIcon,
   },
   {
-    title: "Design and build",
-    body: "We design and develop in focused stages, using AI to move faster and check-ins to keep you informed.",
+    title: "Build and fix",
+    body: "We build or repair the site in focused stages, with check-ins so you always know where things stand.",
     outputs: ["Focused stages", "Regular check-ins"],
     icon: buildIcon,
   },
   {
-    title: "Launch and support",
-    body: "We test across devices, launch with you and stay available for updates and ongoing support.",
-    outputs: ["Device testing", "Launch", "Ongoing support"],
+    title: "Launch and grow",
+    body: "We test and launch with you and hand it over. On a monthly plan, we keep improving it and report what changed.",
+    outputs: ["Launch", "Handover", "Optional monthly plan"],
     icon: launchIcon,
   },
 ];
@@ -106,7 +106,7 @@ export function ProcessTimeline({ intro }: { intro: ReactNode }) {
             {pad(active + 1)}
           </span>
           <span className="flex flex-col pb-2">
-            <span className="text-small text-neutral-darkest/60">
+            <span className="text-small text-muted">
               of {pad(steps.length)}
             </span>
             <span className="text-large">{steps[active].title}</span>
@@ -142,14 +142,17 @@ export function ProcessTimeline({ intro }: { intro: ReactNode }) {
               <article
                 aria-current={isActive ? "step" : undefined}
                 className={cn(
-                  "flex flex-col gap-6 rounded-lg p-6 transition-colors duration-500 motion-reduce:transition-none md:gap-8 md:p-8",
-                  isActive ? "bg-flamingo" : "bg-neutral-lightest",
+                  "relative flex flex-col gap-6 overflow-hidden rounded-lg p-4 transition-shadow duration-500 motion-reduce:transition-none md:gap-8 md:p-8",
+                  "bg-neutral-lightest",
+                  isActive && "shadow-[0_24px_48px_-28px_rgb(181_74_26/0.55)]",
                 )}
               >
                 <div className="flex items-start justify-between">
+                  {/* The icon tile takes the brand colour with its card's highlight. */}
                   <span
                     className={cn(
-                      "flex size-11 items-center justify-center rounded-sm bg-white",
+                      "flex size-11 items-center justify-center rounded-sm transition-colors duration-300 motion-reduce:transition-none",
+                      isActive ? "bg-flamingo-light" : "bg-white",
                     )}
                   >
                     <Image src={step.icon} alt="" className="size-5" />
@@ -158,7 +161,7 @@ export function ProcessTimeline({ intro }: { intro: ReactNode }) {
                     aria-hidden
                     className={cn(
                       "heading-h3 font-serif tabular-nums transition-colors duration-300",
-                      isActive ? "text-white" : "text-neutral",
+                      isActive ? "text-flamingo-dark" : "text-neutral",
                     )}
                   >
                     {pad(i + 1)}
@@ -166,15 +169,17 @@ export function ProcessTimeline({ intro }: { intro: ReactNode }) {
                 </div>
 
                 <div className="flex flex-col gap-3">
-                  <RevealHeading as="h3" className="heading-h4 font-sans">
+                  <RevealHeading
+                    as="h3"
+                    effect="none"
+                    className="heading-h4 font-sans"
+                  >
                     {step.title}
                   </RevealHeading>
                   <p
                     className={cn(
                       "text-small max-w-xl transition-colors duration-500",
-                      isActive
-                        ? "text-neutral-darkest/80"
-                        : "text-neutral-darkest/60",
+                      isActive ? "text-soft" : "text-muted",
                     )}
                   >
                     {step.body}

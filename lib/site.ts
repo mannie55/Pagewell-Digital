@@ -2,20 +2,21 @@
 export const site = {
   name: "Pagewell Digital",
   description:
-    "AI-augmented strategy, design and development for businesses and e-commerce brands that need a website built to perform and grow.",
+    "Pagewell designs, ranks and improves websites for businesses in the UK and Nigeria, so the right people find you, trust you and get in touch. We build web apps too.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   locale: "en_US",
 } as const;
 
-// Primary navigation. Anchors point at landing-page sections by id.
+// Primary navigation: inner pages, plus the Process section on the home page.
 export const mainNav = [
-  { label: "About", href: "/#about" },
-  { label: "Work", href: "/#work" },
-  { label: "Services", href: "/#services" },
+  { label: "About", href: "/about" },
+  { label: "Work", href: "/work" },
+  { label: "Services", href: "/services" },
   { label: "Process", href: "/#process" },
 ] as const;
 
-export const contactHref = "/#contact";
+/** The one conversion page: every "Get a free audit" button points here. */
+export const contactHref = "/contact";
 
 // Footer content. Items without an `href` have no destination yet and render as plain text.
 export const footerSections = [
@@ -24,23 +25,8 @@ export const footerSections = [
   { label: "Contact", href: contactHref },
 ] as const;
 
-export const footerServices = [
-  "Full Website",
-  "Full WebApp",
-  "AI Automation",
-  "Website Design",
-  "WordPress",
-  "Landing Pages",
-  "CMS Architecture",
-  "SEO & AEO Setup",
-  "Website Migration",
-  "Webflow Development",
-  "Shopify Development",
-  "Custom Development",
-] as const;
-
-// PLACEHOLDERS: replace the WhatsApp number, add the social URLs and the legal
-// page links before launch.
+// PLACEHOLDERS: replace the WhatsApp number, add the social URLs and the terms
+// page before launch.
 export const contactDetails = {
   email: "hello@pagewell.agency",
   whatsapp: "+00000000",
@@ -57,8 +43,8 @@ export const socialLinks: {
 
 export const legalLinks: { label: string; href?: string }[] = [
   { label: "Terms & Conditions" },
-  { label: "Privacy Policy" },
-  { label: "Cookie Policy" },
+  { label: "Privacy Policy", href: "/privacy" },
+  { label: "Cookie Policy", href: "/privacy#cookies" },
 ];
 
 export const copyrightYear = 2026;

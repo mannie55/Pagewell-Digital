@@ -1,8 +1,12 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Instrument_Sans, Instrument_Serif } from "next/font/google";
 import { HandoffNavProvider } from "@/components/ui/handoff-nav";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { BottomBlur } from "@/components/ui/bottom-blur";
+import { CookieConsent } from "@/components/ui/cookie-consent";
+import { SmoothScroll } from "@/components/ui/smooth-scroll";
+import "lenis/dist/lenis.css";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -39,6 +43,11 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
+// Pagewell orange in the browser bar on Chrome/Edge mobile (Safari tints from it too).
+export const viewport: Viewport = {
+  themeColor: "#f56a2a",
+};
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
@@ -50,12 +59,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <style>{`[data-reveal]{opacity:1!important;filter:none!important;transform:none!important}`}</style>
         </noscript>
       </head>
-      <body className="flex min-h-full flex-col">
+      {/* Browser extensions (e.g. Grammarly) add attributes to <body> before
+          React loads; ignore those differences here only. */}
+      <body className="flex min-h-full flex-col" suppressHydrationWarning>
+        <SmoothScroll />
         <HandoffNavProvider>
           <SiteHeader />
           {children}
           <SiteFooter />
         </HandoffNavProvider>
+        <BottomBlur />
+        <CookieConsent />
       </body>
     </html>
   );
