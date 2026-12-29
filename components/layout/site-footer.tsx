@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { CookieSettingsButton } from "@/components/ui/cookie-settings-button";
 import { services } from "@/data/services";
 import { RevealHeading } from "@/components/ui/reveal-heading";
 import {
@@ -158,6 +159,9 @@ export function SiteFooter() {
                     )}
                   </li>
                 ))}
+                <li>
+                  <CookieSettingsButton className="tap-target hover:text-neutral-darkest cursor-pointer transition-colors" />
+                </li>
               </ul>
             </nav>
           </div>
