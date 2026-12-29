@@ -47,8 +47,8 @@ export default function CookieBanner({ onClose }: { onClose: () => void }) {
         <div className="flex flex-col gap-1">
           <p className="text-regular font-medium">We use cookies</p>
           <p className="text-small text-muted">
-            Cookies help us understand how the site is used and improve it.
-            Necessary ones keep it working.{" "}
+            We remember your choices in this browser. With your permission,
+            Cloudflare Web Analytics measures traffic and page speed.{" "}
             <Link
               href="/privacy#cookies"
               className="text-neutral-darkest underline underline-offset-4"

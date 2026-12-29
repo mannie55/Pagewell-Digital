@@ -1,8 +1,3 @@
-/**
- * The visitor's cookie choice, kept in localStorage. Nothing reads it yet:
- * the site sets no analytics or marketing cookies today. When analytics is
- * added, load it only if `readCookieConsent()?.analytics` is true.
- */
 export const COOKIE_CONSENT_KEY = "pw-cookie-consent";
 
 export type CookieConsent = {
