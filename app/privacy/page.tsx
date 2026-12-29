@@ -57,15 +57,13 @@ const sections: { id: string; title: string; body: ReactNode }[] = [
     body: (
       <>
         <p>
-          Today the site only remembers your cookie choice, saved in your own
-          browser so the banner doesn’t ask again. It sets no analytics or
-          advertising cookies.
+          We save your preferences in your browser. If you allow analytics,
+          Cloudflare Web Analytics measures page views, referral sources and
+          loading speeds without setting analytics cookies.
         </p>
         <p>
-          If we add analytics later to see which pages help visitors, it will
-          load only if you’ve allowed analytics cookies. You can change your
-          mind at any time by clearing this site’s data in your browser; the
-          banner will ask again on your next visit.
+          To change your choice, clear this site’s data in your browser and
+          reload the page. The banner will ask again.
         </p>
       </>
     ),
